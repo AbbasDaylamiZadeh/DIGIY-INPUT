@@ -1,17 +1,14 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "price-input",
-  "homepage": "https://your-registry-url.com",
+  "homepage": "https://price-input-shadcn.vercel.app/",
   "items": [
     {
       "name": "price-input",
       "type": "registry:ui",
       "title": "Price Input",
       "description": "A globally reusable price/number input component with locale support, RTL support, prefix/suffix, and field integration.",
-      "registryDependencies": [
-        "field",
-        "input-group"
-      ],
+      "registryDependencies": ["field", "input-group"],
       "files": [
         {
           "path": "registry/new-york/price-input/price-input.tsx",

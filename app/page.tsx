@@ -11,14 +11,17 @@ export default function Page() {
   const [value3, setValue3] = useState<number | null>(null)
 
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-6 text-sm leading-loose">
+    <div className="flex min-h-svh w-full p-6">
+      <div className="mx-auto flex w-full max-w-md min-w-0 flex-col items-center justify-center gap-6 text-sm leading-loose">
         <div>
-          <h1 className="font-medium text-lg">PriceInput Component Test</h1>
-          <p className="text-muted-foreground">Test the globally reusable PriceInput component with different locales and configurations!</p>
+          <h1 className="text-lg font-medium">PriceInput Component Test</h1>
+          <p className="text-muted-foreground">
+            Test the globally reusable PriceInput component with different
+            locales and configurations!
+          </p>
         </div>
 
-        <div className="space-y-4">
+        <div className="w-full space-y-4">
           <h2 className="font-medium">English Locale (en-US)</h2>
           <PriceInput
             locale="en-US"
@@ -30,7 +33,7 @@ export default function Page() {
           <p className="text-xs text-muted-foreground">Value: {value1}</p>
         </div>
 
-        <div className="space-y-4">
+        <div className="w-full space-y-4">
           <h2 className="font-medium">Persian Locale (fa-IR)</h2>
           <PriceInput
             locale="fa-IR"
@@ -42,7 +45,7 @@ export default function Page() {
           <p className="text-xs text-muted-foreground">Value: {value2}</p>
         </div>
 
-        <div className="space-y-4">
+        <div className="w-full space-y-4">
           <h2 className="font-medium">German Locale (de-DE)</h2>
           <PriceInput
             locale="de-DE"
@@ -54,11 +57,13 @@ export default function Page() {
           <p className="text-xs text-muted-foreground">Value: {value3}</p>
         </div>
 
-        <Button onClick={() => {
-          setValue1(null)
-          setValue2(null)
-          setValue3(null)
-        }}>
+        <Button
+          onClick={() => {
+            setValue1(null)
+            setValue2(null)
+            setValue3(null)
+          }}
+        >
           Reset All
         </Button>
 
