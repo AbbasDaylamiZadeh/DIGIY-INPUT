@@ -1,7 +1,7 @@
 import { type ChangeEvent, useState } from "react";
 
 import { cn } from "@/lib/utils";
-import { formatNumber } from "@/lib/number-format";
+import { formatNumber } from "@/registry/new-york/price-input/number-format";
 
 import { Field, FieldGroup } from "@/components/ui/field";
 import {
@@ -11,7 +11,7 @@ import {
   InputGroupText,
 } from "@/components/ui/input-group";
 
-interface DigitInputProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onChange" | "className"> {
+interface PriceInputProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onChange" | "className"> {
   field?: {
     value?: number | null;
     onChange: (value: number | null) => void;
@@ -27,19 +27,19 @@ interface DigitInputProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "on
   disabled?: boolean;
 }
 
-const DigitInput = ({
+const PriceInput = ({
   className,
   field,
   value: controlledValue,
   onChange: controlledOnChange,
   inputClassName,
-  placeholder = "Enter number",
+  placeholder = "Enter price",
   suffix,
   prefix,
   locale = "en-US",
   disabled = false,
   ...props
-}: DigitInputProps) => {
+}: PriceInputProps) => {
   const [localDisplayValue, setLocalDisplayValue] = useState<string | null>(null);
 
   const value = field?.value ?? controlledValue;
@@ -100,4 +100,4 @@ const DigitInput = ({
   );
 };
 
-export default DigitInput;
+export default PriceInput;

@@ -1,25 +1,25 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "digit-input",
+  "name": "price-input",
   "homepage": "https://your-registry-url.com",
   "items": [
     {
-      "name": "digit-input",
+      "name": "price-input",
       "type": "registry:ui",
-      "title": "Digit Input",
-      "description": "A globally reusable number input component with locale support, RTL support, prefix/suffix, and field integration.",
+      "title": "Price Input",
+      "description": "A globally reusable price/number input component with locale support, RTL support, prefix/suffix, and field integration.",
       "registryDependencies": [
         "field",
         "input-group"
       ],
       "files": [
         {
-          "path": "registry/new-york/digit-input/digit-input.tsx",
+          "path": "registry/new-york/price-input/price-input.tsx",
           "type": "registry:ui",
-          "target": "@ui/digit-input.tsx"
+          "target": "@ui/price-input.tsx"
         },
         {
-          "path": "registry/new-york/digit-input/number-format.ts",
+          "path": "registry/new-york/price-input/number-format.ts",
           "type": "registry:lib",
           "target": "@lib/number-format.ts"
         }
