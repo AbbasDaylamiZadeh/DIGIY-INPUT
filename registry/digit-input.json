@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "digit-input",
+  "type": "registry:ui",
+  "dependencies": [],
+  "registryDependencies": ["input-group", "utils", "number-format","field"],
+  "files": [
+    {
+      "path": "components/ui/digit-input.tsx",
+      "content": "...",
+      "type": "registry:ui"
+    }
+  ]
+}

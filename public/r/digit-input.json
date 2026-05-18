@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "digit-input",
+  "title": "Digit Input",
+  "description": "A globally reusable number input component with locale support, RTL support, prefix/suffix, and field integration.",
+  "registryDependencies": [
+    "field",
+    "input-group"
+  ],
+  "files": [
+    {
+      "path": "registry/new-york/digit-input/digit-input.tsx",
+      "content": "import { type ChangeEvent, useState } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\nimport { formatNumber } from \"@/registry/new-york/digit-input/number-format\";\n\nimport { Field, FieldGroup } from \"@/components/ui/field\";\nimport {\n  InputGroup,\n  InputGroupAddon,\n  InputGroupInput,\n  InputGroupText,\n} from \"@/components/ui/input-group\";\n\ninterface DigitInputProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\" | \"className\"> {\n  field?: {\n    value?: number | null;\n    onChange: (value: number | null) => void;\n  };\n  value?: number | null;\n  onChange?: (value: number | null) => void;\n  inputClassName?: string;\n  placeholder?: string;\n  className?: string;\n  suffix?: string;\n  prefix?: string;\n  locale?: string;\n  disabled?: boolean;\n}\n\nconst DigitInput = ({\n  className,\n  field,\n  value: controlledValue,\n  onChange: controlledOnChange,\n  inputClassName,\n  placeholder = \"Enter number\",\n  suffix,\n  prefix,\n  locale = \"en-US\",\n  disabled = false,\n  ...props\n}: DigitInputProps) => {\n  const [localDisplayValue, setLocalDisplayValue] = useState<string | null>(null);\n\n  const value = field?.value ?? controlledValue;\n  const onChange = field?.onChange ?? controlledOnChange;\n\n  const { display: displayValueFromProp } = formatNumber(value ?? null, locale);\n  const displayValue = localDisplayValue ?? displayValueFromProp;\n\n  const handleChange = (raw: string) => {\n    const { display, numeric, isValidNumber } = formatNumber(raw, locale);\n    setLocalDisplayValue(display);\n    if (onChange) {\n      onChange(isValidNumber ? numeric : null);\n    }\n  };\n\n  const handleBlur = () => {\n    setLocalDisplayValue(null);\n  };\n\n  return (\n    <FieldGroup className={className} {...props}>\n      <Field>\n        <InputGroup data-disabled={disabled}>\n          {prefix && (\n            <InputGroupAddon align=\"inline-start\">\n              <InputGroupText>{prefix}</InputGroupText>\n            </InputGroupAddon>\n          )}\n          <InputGroupInput\n            placeholder={placeholder}\n            inputMode=\"numeric\"\n            className={cn(inputClassName)}\n            value={displayValue}\n            onChange={(e: ChangeEvent<HTMLInputElement>) =>\n              handleChange(e.target.value)\n            }\n            onBlur={handleBlur}\n            disabled={disabled}\n          />\n          {suffix && (\n            <InputGroupAddon align=\"inline-end\">\n              <InputGroupText\n                className={cn(\n                  value != null &&\n                    value > 0 &&\n                    \"text-green-600 dark:text-green-400\",\n                  value === 0 && \"text-muted-foreground\"\n                )}\n              >\n                {suffix}\n              </InputGroupText>\n            </InputGroupAddon>\n          )}\n        </InputGroup>\n      </Field>\n    </FieldGroup>\n  );\n};\n\nexport default DigitInput;",
+      "type": "registry:ui",
+      "target": "@ui/digit-input.tsx"
+    },
+    {
+      "path": "registry/new-york/digit-input/number-format.ts",
+      "content": "export const normalizeDigits = (str: string): string => {\n  return str.replace(/[٠-٩۰-۹]/g, (match) => {\n    const charCode = match.charCodeAt(0)\n    if (charCode >= 0x0660 && charCode <= 0x0669) {\n      return String.fromCharCode(charCode - 0x0660 + 0x0030)\n    }\n    if (charCode >= 0x06F0 && charCode <= 0x06F9) {\n      return String.fromCharCode(charCode - 0x06F0 + 0x0030)\n    }\n    return match\n  })\n}\n\nexport const parseNumber = (raw: string): string => {\n  const normalized = normalizeDigits(raw)\n  return normalized.replace(/\\D/g, \"\")\n}\n\nexport const formatNumber = (\n  value: string | number | null,\n  locale: string = \"en-US\"\n): { display: string; numeric: number | null; isValidNumber: boolean } => {\n  if (value == null || value === \"\") {\n    return { display: \"\", numeric: null, isValidNumber: false }\n  }\n\n  const cleaned = typeof value === \"string\" ? parseNumber(value) : value.toString()\n\n  if (cleaned === \"\") {\n    return { display: \"\", numeric: null, isValidNumber: false }\n  }\n\n  const numeric = Number(cleaned)\n  const display = new Intl.NumberFormat(locale).format(numeric)\n\n  return {\n    display,\n    numeric,\n    isValidNumber: true,\n  }\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/number-format.ts"
+    }
+  ],
+  "type": "registry:ui"
+}

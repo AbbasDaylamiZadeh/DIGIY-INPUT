@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "digit-input",
+  "homepage": "https://your-registry-url.com",
+  "items": [
+    {
+      "name": "digit-input",
+      "type": "registry:ui",
+      "title": "Digit Input",
+      "description": "A globally reusable number input component with locale support, RTL support, prefix/suffix, and field integration.",
+      "registryDependencies": [
+        "field",
+        "input-group"
+      ],
+      "files": [
+        {
+          "path": "registry/new-york/digit-input/digit-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/digit-input.tsx"
+        },
+        {
+          "path": "registry/new-york/digit-input/number-format.ts",
+          "type": "registry:lib",
+          "target": "@lib/number-format.ts"
+        }
+      ]
+    }
+  ]
+}

@@ -1,15 +1,72 @@
+"use client"
+
+import { useState } from "react"
+
 import { Button } from "@/components/ui/button"
+import DigitInput from "@/components/ui/digit-input"
 
 export default function Page() {
+  const [value1, setValue1] = useState<number | null>(null)
+  const [value2, setValue2] = useState<number | null>(null)
+  const [value3, setValue3] = useState<number | null>(null)
+
   return (
     <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
+      <div className="flex max-w-md min-w-0 flex-col gap-6 text-sm leading-loose">
         <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
+          <h1 className="text-lg font-medium">DigitInput Component Test</h1>
+          <p className="text-muted-foreground">
+            Test the globally reusable DigitInput component with different
+            locales and configurations!
+          </p>
         </div>
+
+        <div className="space-y-4">
+          <h2 className="font-medium">English Locale (en-US)</h2>
+          <DigitInput
+            locale="en-US"
+            placeholder="Enter price"
+            prefix="$"
+            value={value1}
+            onChange={setValue1}
+          />
+          <p className="text-xs text-muted-foreground">Value: {value1}</p>
+        </div>
+
+        <div className="space-y-4">
+          <h2 className="font-medium">Persian Locale (fa-IR)</h2>
+          <DigitInput
+            locale="fa-IR"
+            placeholder="قیمت را وارد کنید"
+            suffix="تومان"
+            value={value2}
+            onChange={setValue2}
+          />
+          <p className="text-xs text-muted-foreground">Value: {value2}</p>
+        </div>
+
+        <div className="space-y-4">
+          <h2 className="font-medium">German Locale (de-DE)</h2>
+          <DigitInput
+            locale="de-DE"
+            placeholder="Preis eingeben"
+            suffix="€"
+            value={value3}
+            onChange={setValue3}
+          />
+          <p className="text-xs text-muted-foreground">Value: {value3}</p>
+        </div>
+
+        <Button
+          onClick={() => {
+            setValue1(null)
+            setValue2(null)
+            setValue3(null)
+          }}
+        >
+          Reset All
+        </Button>
+
         <div className="font-mono text-xs text-muted-foreground">
           (Press <kbd>d</kbd> to toggle dark mode)
         </div>
